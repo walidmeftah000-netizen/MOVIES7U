@@ -1,0 +1,13 @@
+{
+  "appId": "com.movies7u.app",
+  "appName": "MOVIES7U",
+  "webDir": "dist",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "CapacitorCookies": {
+      "enabled": true
+    }
+  }
+}

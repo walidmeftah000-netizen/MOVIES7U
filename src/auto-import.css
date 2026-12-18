@@ -1,0 +1,177 @@
+.auto-import-panel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 20px;margin:0 0 12px;border:1px solid #ef405444;border-radius:9px;background:linear-gradient(110deg,#25111a,#111116)}
+.auto-import-panel strong{display:block;color:#fff;font-size:14px}.auto-import-panel small{display:block;margin-top:5px;color:#999;font-size:11px}
+.import-button{border:0;border-radius:6px;padding:11px 17px;background:#e83c53;color:#fff;font-size:12px;font-weight:800}.import-button:disabled{opacity:.6;cursor:wait}
+.import-notice{margin:0 0 18px;padding:11px 14px;border:1px solid #ffffff20;border-radius:6px;background:#111116;color:#e6b8bf;font-size:11px;line-height:1.8}
+.tmdb-credit{margin-top:12px;color:#777;font-size:10px;direction:ltr}
+
+/* MOVIES7U Genre Directory */
+.genre-directory {
+  padding-top: 38px;
+  padding-bottom: 45px;
+  border-top: 1px solid #ffffff12;
+  margin-top: 35px;
+}
+
+.genre-media-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 22px 0;
+  flex-wrap: wrap;
+}
+
+.genre-media-tabs button {
+  border: 1px solid #ffffff20;
+  background: #17171d;
+  color: #aaa;
+  padding: 11px 23px;
+  border-radius: 7px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.genre-media-tabs button.active {
+  background: #ef4054;
+  color: white;
+  border-color: #ef4054;
+}
+
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.genre-tile {
+  position: relative;
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #ffffff12;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #1c1c23, #111116);
+  color: #eee;
+  text-align: right;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.genre-tile:hover,
+.genre-tile.active {
+  border-color: #ef4054;
+  background: linear-gradient(120deg, #351720, #171116);
+  transform: translateY(-2px);
+}
+
+.genre-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #ef40541c;
+  font-size: 19px;
+}
+
+.genre-tile strong {
+  font-size: 13px;
+}
+
+.genre-tile-arrow {
+  margin-inline-start: auto;
+  color: #ef4054;
+  font-size: 16px;
+}
+
+.genre-results {
+  margin-top: 38px;
+  padding-top: 25px;
+  border-top: 1px solid #ffffff15;
+}
+
+@media (max-width: 700px) {
+  .genre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .genre-tile {
+    min-height: 72px;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .genre-tile strong {
+    font-size: 11px;
+  }
+}
+
+/* MOVIES7U Genre Directory */
+.genre-directory {
+  margin-top: 55px;
+  margin-bottom: 55px;
+}
+
+.genre-type-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.genre-type-tabs button,
+.genre-directory-button {
+  border: 1px solid rgba(255,255,255,.1);
+  background: #171717;
+  color: #ddd;
+  border-radius: 10px;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: .2s ease;
+  font: inherit;
+}
+
+.genre-type-tabs button.active,
+.genre-directory-button.active {
+  background: #d71920;
+  border-color: #d71920;
+  color: white;
+}
+
+.genre-type-tabs button:hover,
+.genre-directory-button:hover {
+  border-color: #e3262e;
+  color: white;
+}
+
+.genre-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.genre-directory-button {
+  min-height: 48px;
+  text-align: center;
+}
+
+.genre-results {
+  margin-top: 35px;
+}
+
+@media (max-width: 600px) {
+  .genre-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .genre-directory-button {
+    padding: 11px 8px;
+    font-size: 13px;
+  }
+
+  .genre-type-tabs button {
+    flex: 1;
+  }
+}
