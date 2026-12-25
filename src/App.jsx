@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ScreenOrientation } from '@capacitor/screen-orientation'
+import { Capacitor, registerPlugin } from '@capacitor/core'
+
+const Immersive = registerPlugin('Immersive')
 import { supabase } from './supabase'
 import './auto-import.css'
 
@@ -1091,6 +1094,10 @@ function App() {
     setShowInlinePlayer(true)
     setShowServerPicker(false)
 
+    if (Capacitor.isNativePlatform()) {
+      Immersive.enter().catch(() => {})
+    }
+
     window.scrollTo(0, 0)
 
     const lockLandscape = () => {
@@ -1098,7 +1105,7 @@ function App() {
     }
 
     try {
-      if (document.documentElement.requestFullscreen) {
+      if (!Capacitor.isNativePlatform() && document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen()
           .then(lockLandscape)
           .catch(lockLandscape)
@@ -3926,6 +3933,9 @@ function App() {
                 className="inline-player-close"
                 onClick={() => {
                   setShowInlinePlayer(false)
+                  if (Capacitor.isNativePlatform()) {
+                    Immersive.exit().catch(() => {})
+                  }
                   ScreenOrientation.unlock().catch(() => {})
                   try {
                     if (document.fullscreenElement) {

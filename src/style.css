@@ -1313,3 +1313,63 @@ body:has(.watch-page.inline-player-overlay) .footer,
   }
 }
 
+
+/* MOVIES7U - TRUE EDGE TO EDGE PLAYER */
+html:has(.watch-page.inline-player-overlay),
+body:has(.watch-page.inline-player-overlay),
+#root:has(.watch-page.inline-player-overlay) {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+.watch-page.inline-player-overlay,
+.watch-page.inline-player-overlay * {
+  box-sizing: border-box !important;
+}
+
+.watch-page.inline-player-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  background: #000 !important;
+}
+
+.watch-page.inline-player-overlay .detail-player-frame {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+}
+
+.watch-page.inline-player-overlay .detail-player-frame iframe,
+.watch-page.inline-player-overlay .detail-player-frame video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
