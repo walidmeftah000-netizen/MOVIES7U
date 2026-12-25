@@ -1003,3 +1003,313 @@
   background: rgba(239, 64, 84, 0.15);
   color: #ef4054;
 }
+
+
+/* MOVIES7U - Cinematic direct playback */
+.movies7u-server-picker {
+  margin-top: 18px;
+  padding: 20px;
+  border: 1px solid rgba(168, 85, 247, .35);
+  border-radius: 14px;
+  background: #111018;
+}
+
+.movies7u-server-picker h3 {
+  color: #fff;
+  margin: 0 0 15px;
+}
+
+.movies7u-server-picker-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.movies7u-server-picker-buttons button {
+  flex: 1;
+  min-width: 95px;
+  padding: 14px 18px;
+  border: 1px solid #a855f7;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #7e22ce, #4c1d95);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.movies7u-server-picker p {
+  color: #aaa;
+  font-size: 12px;
+  margin: 14px 0 0;
+}
+
+.watch-page .watch-page-content {
+  width: min(1500px, 96%);
+  margin: 0 auto;
+}
+
+.watch-page .detail-watch-section {
+  width: 100%;
+}
+
+.watch-page .detail-player-frame {
+  width: 100%;
+  min-height: clamp(280px, 68vh, 850px);
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #000;
+}
+
+@media (max-width: 650px) {
+  .watch-page .watch-page-content {
+    width: 100%;
+  }
+
+  .watch-page .detail-player-frame {
+    min-height: 56vh;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+
+  .movies7u-server-picker {
+    padding: 15px;
+  }
+}
+
+/* MOVIES7U: inline portrait player overlay */
+.watch-page.inline-player-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+.inline-player-overlay .watch-hero-visual {
+  display: none !important;
+}
+
+.inline-player-overlay .watch-page-content {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+.inline-player-overlay .watch-page-content > *:not(.detail-watch-section) {
+  display: none !important;
+}
+
+.inline-player-overlay .detail-watch-section {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+}
+
+.inline-player-overlay .detail-watch-section > *:not(.inline-player-close):not(.detail-player-frame):not(.detail-player-fullscreen-row) {
+  display: none !important;
+}
+
+.inline-player-overlay .detail-player-frame {
+  position: relative !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+}
+
+.inline-player-overlay .detail-player-frame iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
+.inline-player-close {
+  position: absolute !important;
+  z-index: 20 !important;
+  top: max(12px, env(safe-area-inset-top)) !important;
+  right: 14px !important;
+  width: 44px !important;
+  height: 44px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  background: rgba(20,20,20,.78) !important;
+  font-size: 30px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(12px);
+}
+
+.inline-player-overlay .detail-player-fullscreen-row {
+  position: absolute !important;
+  z-index: 15 !important;
+  bottom: max(12px, env(safe-area-inset-bottom)) !important;
+  left: 12px !important;
+  margin: 0 !important;
+}
+
+/* MOVIES7U CINEMATIC PLAYER */
+.watch-page.inline-player-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  z-index: 999999 !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  background: #000 !important;
+}
+
+.inline-player-overlay .watch-page-content {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.inline-player-overlay .detail-watch-section {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+}
+
+.inline-player-overlay .detail-player-frame {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  overflow: hidden !important;
+}
+
+.inline-player-overlay .detail-player-frame iframe {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
+.inline-player-overlay .inline-player-close {
+  z-index: 9999999 !important;
+}
+
+
+/* FIX: Hide website footer during cinematic playback */
+body:has(.watch-page.inline-player-overlay) .footer,
+.watch-page.inline-player-overlay .footer {
+  display: none !important;
+}
+
+/* Keep cinematic player above the page */
+.watch-page.inline-player-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  z-index: 2147483000 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+.watch-page.inline-player-overlay .watch-page-content {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.watch-page.inline-player-overlay .detail-watch-section {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: #000 !important;
+}
+
+.watch-page.inline-player-overlay .detail-player-frame {
+  flex: 1 1 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border-radius: 0 !important;
+}
+
+
+/* MOVIES7U: Hide purple fullscreen button */
+.watch-page.inline-player-overlay .detail-player-fullscreen-row {
+  display: none !important;
+}
+
+/* Landscape cinematic playback */
+@media (orientation: landscape) {
+  .watch-page.inline-player-overlay .detail-player-frame {
+    width: 100vw !important;
+    height: 100dvh !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+  }
+}
+

@@ -550,6 +550,8 @@ function App() {
   const [watchError, setWatchError] = useState('')
   const [bingeUrl, setBingeUrl] = useState('')
   const [selectedPlayer, setSelectedPlayer] = useState('binge')
+  const [showServerPicker, setShowServerPicker] = useState(false)
+  const [showInlinePlayer, setShowInlinePlayer] = useState(false)
   const [seasons, setSeasons] = useState([])
   const [seasonsForId, setSeasonsForId] = useState('')
   const [selectedSeason, setSelectedSeason] = useState(1)
@@ -1084,13 +1086,29 @@ function App() {
 
   function openWatchPage() {
     if (!selected?.tmdbId) return
-    const itemType = String(selected.id || '').startsWith('tv-') ? 'tv' : 'movie'
-    const id = String(selected.tmdbId)
-    if (!/^\d+$/.test(id)) return
-    const path = `/watch/${itemType}/${id}`
-    window.history.pushState({}, '', path)
-    setRoutePath(path)
+
+    setShowInlinePlayer(true)
+    setShowServerPicker(false)
+
     window.scrollTo(0, 0)
+
+    const lockLandscape = () => {
+      try {
+        window.screen?.orientation?.lock?.('landscape')?.catch?.(() => {})
+      } catch {}
+    }
+
+    try {
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen()
+          .then(lockLandscape)
+          .catch(lockLandscape)
+      } else {
+        lockLandscape()
+      }
+    } catch {
+      lockLandscape()
+    }
   }
 
   function openItem(item) {
@@ -3573,7 +3591,7 @@ function App() {
                 <button
                   type="button"
                   className="detail-play-now"
-                  onClick={openWatchPage}
+                  onClick={() => setShowServerPicker(true)}
                 >
                   ▶ {lang === 'ar' ? 'شاهد الآن' : 'PLAY NOW'}
                 </button>
@@ -3595,6 +3613,36 @@ function App() {
                     : '+ ' + (lang === 'ar' ? 'أضف إلى قائمتي' : 'ADD TO WATCHLIST')}
                 </button>
               </div>
+
+              {showServerPicker && (
+                <div className="movies7u-server-picker">
+                  <h3>{lang === 'ar' ? 'اختر سيرفر المشاهدة' : 'CHOOSE YOUR SERVER'}</h3>
+                  <div className="movies7u-server-picker-buttons">
+                    <button type="button" onClick={() => {
+                      setSelectedPlayer('binge')
+                      setShowServerPicker(false)
+                      openWatchPage()
+                    }}>SERVER 1</button>
+
+                    <button type="button" onClick={() => {
+                      setSelectedPlayer('vidrift')
+                      setShowServerPicker(false)
+                      openWatchPage()
+                    }}>SERVER 2</button>
+
+                    <button type="button" onClick={() => {
+                      setSelectedPlayer('embedheaven')
+                      setShowServerPicker(false)
+                      openWatchPage()
+                    }}>SERVER 5</button>
+                  </div>
+                  <p>
+                    {lang === 'ar'
+                      ? 'لأفضل تجربة ترجمة عربية جرّب السيرفر 2 أو 5.'
+                      : 'For Arabic subtitles, try Server 2 or Server 5.'}
+                  </p>
+                </div>
+              )}
 
               {selected.trailer?.key && (
                 <section className="detail-trailer-section">
@@ -3766,8 +3814,8 @@ function App() {
           </div>
         )}
 
-      {isWatchRoute && selected && (
-        <main className="watch-page" dir={rtl ? 'rtl' : 'ltr'}>
+      {(isWatchRoute || showInlinePlayer) && selected && (
+        <main className={`watch-page ${showInlinePlayer ? 'inline-player-overlay' : ''}`} dir={rtl ? 'rtl' : 'ltr'}>
 
           <div className="watch-hero-visual">
             <div className="movies7u-hero-brand">
@@ -3873,6 +3921,22 @@ function App() {
 
           <div className="watch-page-content">
             <section className="detail-watch-section">
+            {showInlinePlayer && (
+              <button
+                type="button"
+                className="inline-player-close"
+                onClick={() => {
+                  setShowInlinePlayer(false)
+                  try {
+                    window.screen?.orientation?.unlock?.()
+                    if (document.fullscreenElement) {
+                      document.exitFullscreen?.().catch?.(() => {})
+                    }
+                  } catch {}
+                }}
+                aria-label={lang === 'ar' ? 'العودة إلى التفاصيل' : 'Back to details'}
+              >×</button>
+            )}
 
 
                 {String(selected.id).startsWith('tv-') && (
@@ -4079,51 +4143,7 @@ sandbox="allow-scripts allow-same-origin allow-presentation allow-forms"
                 </button>
               </div>
 
-                <div className="detail-server-buttons" style={{display:'flex',gap:10,flexWrap:'wrap',marginTop:16}}>
-                  <button
-                    className="hero-button"
-                    onClick={() => setSelectedPlayer('native')}
-                    style={{opacity:selectedPlayer === 'native' ? 1 : 0.6}}
-                  >
-                    MOVIES7U PLAYER
-                  </button>
-                  <button
-                    className="hero-button"
-                    onClick={() => setSelectedPlayer('binge')}
-                    style={{opacity:selectedPlayer === 'binge' ? 1 : 0.6}}
-                  >
-                    SERVER 1
-                  </button>
-                  <button
-                    className="hero-button"
-                    onClick={() => setSelectedPlayer('vidrift')}
-                    style={{opacity:selectedPlayer === 'vidrift' ? 1 : 0.6}}
-                  >
-                    SERVER 2
-                  </button>
-
-                  <button
-                    className="hero-button"
-                    onClick={() => setSelectedPlayer('embedwave')}
-                    style={{opacity:selectedPlayer === 'embedwave' ? 1 : 0.6}}
-                  >
-                    SERVER 3
-                  </button>
-                  <button
-                    className="hero-button"
-                    onClick={() => setSelectedPlayer('autoembed')}
-                    style={{opacity:selectedPlayer === 'autoembed' ? 1 : 0.6}}
-                  >
-                    SERVER 4
-                  </button>
-                  <button
-                    className="hero-button"
-                    onClick={() => setSelectedPlayer('embedheaven')}
-                    style={{opacity:selectedPlayer === 'embedheaven' ? 1 : 0.6}}
-                  >
-                    SERVER 5
-                  </button>
-                </div>
+                
                 <div className="movies7u-subtitle-notice">
                   {lang === 'ar'
                     ? '💡 للترجمة العربية المتزامنة، استخدم SERVER 2 أو SERVER 5.'
