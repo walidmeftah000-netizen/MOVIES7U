@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { ScreenOrientation } from '@capacitor/screen-orientation'
 import { supabase } from './supabase'
 import './auto-import.css'
 
@@ -1093,9 +1094,7 @@ function App() {
     window.scrollTo(0, 0)
 
     const lockLandscape = () => {
-      try {
-        window.screen?.orientation?.lock?.('landscape')?.catch?.(() => {})
-      } catch {}
+      ScreenOrientation.lock({ orientation: 'landscape' }).catch(() => {})
     }
 
     try {
@@ -3927,8 +3926,8 @@ function App() {
                 className="inline-player-close"
                 onClick={() => {
                   setShowInlinePlayer(false)
+                  ScreenOrientation.unlock().catch(() => {})
                   try {
-                    window.screen?.orientation?.unlock?.()
                     if (document.fullscreenElement) {
                       document.exitFullscreen?.().catch?.(() => {})
                     }
